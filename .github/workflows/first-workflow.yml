@@ -1,4 +1,4 @@
-name : my first workflow
+name : Multiple jobs workflows
 
 
 on : 
@@ -6,9 +6,23 @@ on :
  pull_request:
 
 jobs : 
-  first-job :
+  build :
     runs-on : ubuntu-latest
     steps :
-      - name : print a message
-        run : echo "hello ! my first github actions workflow"
+      - name : build
+        run : echo "build completed"
 
+  test :
+    runs-on : ubuntu-latest
+    needs : build
+    steps :
+      - name : test
+        run : echo "testing completed !"
+  
+  Deploy :
+    runs-on : ubuntu-latest
+    needs : test
+    steps :
+      - name : deploy
+        run : echo " deployment completed"
+       

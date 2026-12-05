@@ -1,0 +1,36 @@
+ name: parallel job using job dependencies
+
+ on:
+   workflow_dispatch:
+
+ jobs:
+   build:
+     runs-on: ubuntu-latest
+     steps: 
+       - name: build
+         run : echo "build is completed"
+
+   test:
+     runs-on: ubuntu-latest
+     needs: build
+     steps:
+       - name: test
+         run: echo "testing is completed"
+
+   security: 
+     runs-on: ubuntu-latest
+     needs: build
+     steps:
+       - name: security
+         run: echo "scanning is completed"
+
+   deploy: 
+    runs-on: ubuntu-latest
+    needs: [test, security]
+    steps:
+      - name: deployment
+        run: echo "application deployment successful"
+
+
+
+

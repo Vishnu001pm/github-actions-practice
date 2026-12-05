@@ -1,0 +1,23 @@
+name : parallel-job
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Build
+        run: echo "build completed"
+
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Test
+        run: echo "testing completed"
+
+  security:
+    runs-on: ubuntu-latest
+    steps:
+      - name: security
+        run: echo "security scanning completed"
